@@ -8,7 +8,7 @@ export default function AboutGamlens() {
         {/* Title */}
         <div className="mb-12">
           <h2 className="font-heading font-bold text-3xl md:text-4xl lg:text-5xl text-white leading-tight tracking-tight">
-            About <span className="text-gradient-multi">GamLens</span>
+            About <span className="text-gradient-multi">GameLens</span>
           </h2>
           <div className="w-20 h-1 bg-gradient-brand rounded-full mt-4" />
         </div>
@@ -19,11 +19,11 @@ export default function AboutGamlens() {
           {/* Left side - Text content */}
           <div className="lg:col-span-2 space-y-6">
             <p className="text-base font-body text-white/60 leading-relaxed">
-              <span className="text-white font-semibold">GamLens</span> is an AI-powered automated umpiring and referee platform designed for cricket, football, tennis, pickleball, and multiple ball-oriented sports. Founded in early 2025, GamLens was built with a single vision — to bring real-time, accurate, and fair officiating to every level of sport using computer vision and artificial intelligence.
+              <span className="text-white font-semibold">GameLens</span> is an AI-powered automated umpiring and referee platform designed for cricket, football, tennis, pickleball, and multiple ball-oriented sports. Founded in early 2025, GameLens was built with a single vision — to bring real-time, accurate, and fair officiating to every level of sport using computer vision and artificial intelligence.
             </p>
 
             <p className="text-base font-body text-white/60 leading-relaxed">
-              The platform uses deep learning models trained on millions of professional match frames to track balls, players, and field markers simultaneously across multiple camera feeds. With sub-50ms response time and 95% decision accuracy, GamLens delivers instant officiating decisions that were previously only available at international-level stadiums.
+              The platform uses deep learning models trained on millions of professional match frames to track balls, players, and field markers simultaneously across multiple camera feeds. With sub-50ms response time and 95% decision accuracy, GameLens delivers instant officiating decisions that were previously only available at international-level stadiums.
             </p>
 
             <h3 className="font-heading font-bold text-xl text-white mt-8">How It Started</h3>
@@ -39,7 +39,7 @@ export default function AboutGamlens() {
             <h3 className="font-heading font-bold text-xl text-white mt-8">Our Journey</h3>
             <div className="space-y-4 mt-4">
               {[
-                { period: 'Q1 2025', event: 'GamLens founded — vision to bring AI umpiring to every sport.' },
+                { period: 'Q1 2025', event: 'GameLens founded — vision to bring AI umpiring to every sport.' },
                 { period: 'Q2 2025', event: 'First cricket AI model launched with ball tracking and LBW prediction.' },
                 { period: 'Q3 2025', event: 'Team expanded — engineers, sports analysts, and CV researchers joined.' },
                 { period: 'Q4 2025', event: 'Multi-sport expansion began — Tennis, Football, Pickleball platforms in development.' },
@@ -55,7 +55,7 @@ export default function AboutGamlens() {
 
             <h3 className="font-heading font-bold text-xl text-white mt-8">What We Cover</h3>
             <p className="text-base font-body text-white/60 leading-relaxed">
-              From local turfs to international stadiums, GamLens is designed to work at every scale. Whether it's a gully cricket match or a professional tennis tournament, our AI adapts to the venue, camera setup, and sport rules to deliver consistent, unbiased decisions.
+              From local turfs to international stadiums, GameLens is designed to work at every scale. Whether it's a gully cricket match or a professional tennis tournament, our AI adapts to the venue, camera setup, and sport rules to deliver consistent, unbiased decisions.
             </p>
           </div>
 
@@ -66,14 +66,14 @@ export default function AboutGamlens() {
               <div className="w-full h-48 overflow-hidden">
                 <img
                   src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?q=80&w=800&auto=format&fit=crop"
-                  alt="GamLens AI Sports Technology"
+                  alt="GameLens AI Sports Technology"
                   className="w-full h-full object-cover"
                 />
               </div>
 
               {/* Info table */}
               <div className="p-5">
-                <h4 className="font-heading font-bold text-lg text-white text-center mb-4">GamLens</h4>
+                <h4 className="font-heading font-bold text-lg text-white text-center mb-4">GameLens</h4>
                 <p className="text-xs font-body text-white/40 text-center mb-5">AI-Powered Sports Officiating Platform</p>
 
                 <div className="space-y-3 border-t border-white/8 pt-4">

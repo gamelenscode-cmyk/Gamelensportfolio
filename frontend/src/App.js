@@ -18,6 +18,7 @@ import FaqPage from "@/pages/FaqPage";
 import ContactPage from "@/pages/ContactPage";
 import AboutPage from "@/pages/AboutPage";
 import PrivacyPolicyPage from "@/pages/PrivacyPolicyPage";
+import TermsOfServicePage from "@/pages/TermsOfServicePage";
 
 import AdminPanel from "@/components/AdminPanel";
 import BlogDetail from "@/components/BlogDetail";
@@ -61,6 +62,7 @@ function App() {
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+            <Route path="/terms-of-service" element={<TermsOfServicePage />} />
             <Route path="/blog/:slug" element={<BlogDetail />} />
             <Route path="/plan/:planId" element={<PlanSignup />} />
           </Route>

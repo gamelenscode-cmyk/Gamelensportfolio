@@ -6,10 +6,10 @@ import gamlensLogo from '@/assets/images/logo.png';
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
 const footerLinks = {
-  Product: ['Features', 'Pricing', 'API Docs', 'Changelog'],
-  Sports: ['Cricket AI', 'Football Referee', 'Tennis Vision', 'Multi-Sport'],
-  Company: ['About Us', 'Careers', 'Blog', 'Press Kit', 'Contact'],
-  Legal: ['Privacy Policy', 'Terms of Service', 'Cookie Policy', 'GDPR', 'Delete Account'],
+  Product: ['Features', 'Pricing'],
+  Sports: ['Cricket AI', 'Football Referee', 'Tennis Vision'],
+  Company: ['About Us', 'Careers', 'Blog', 'Contact'],
+  Legal: ['Privacy Policy', 'Terms of Service', 'Cookie Policy', 'Delete Account'],
 };
 
 export default function Footer() {
@@ -59,11 +59,14 @@ export default function Footer() {
               <ul className="space-y-2">{links.map((link) => {
                 let href = '#';
                 if (link === 'Privacy Policy') href = '/privacy-policy';
-                else if (link === 'Delete Account') href = '/privacy-policy';
+                else if (link === 'Terms of Service') href = '/terms-of-service';
+                else if (link === 'Delete Account') href = '/contact';
                 else if (link === 'Blog') href = '/resources/blog';
                 else if (link === 'Contact') href = '/contact';
                 else if (link === 'Features') href = '/features';
                 else if (link === 'Pricing') href = '/pricing';
+                else if (link === 'About Us') href = '/about';
+                else if (link === 'Careers') href = '/contact';
                 
                 return (
                   <li key={link}>
@@ -75,13 +78,13 @@ export default function Footer() {
           ))}
         </div>
         <div className="mt-12 pt-6 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-xs font-body text-white/30">2026 GamLens. All rights reserved.</p>
+          <p className="text-xs font-body text-white/30">2026 GameLens. All rights reserved.</p>
           <p className="text-xs font-body text-white/30">Transforming sports officiating with AI.</p>
         </div>
       </div>
 
       {/* Giant watermark text */}
-      <div className="overflow-hidden pb-6"><p data-testid="footer-giant-text" className="text-center font-heading font-black text-[12vw] leading-none tracking-tighter text-white/[0.02] select-none">GAMLENS</p></div>
+      <div className="overflow-hidden pb-6"><p data-testid="footer-giant-text" className="text-center font-heading font-black text-[12vw] leading-none tracking-tighter text-white/[0.02] select-none">GAMELENS</p></div>
     </footer>
   );
 }
