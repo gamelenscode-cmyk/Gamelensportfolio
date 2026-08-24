@@ -5,8 +5,8 @@ const teamMembers = [
   {
     name: 'Meet Rathod',
     role: 'Finance & Investor',
-    description: 'Driving financial strategy, investments and long-term value creation for GamLens. Focused on building sustainable growth through strategic partnerships and smart capital allocation.',
-    image: null,
+    description: 'Driving financial strategy, investments and long-term value creation for GameLens. Focused on building sustainable growth through strategic partnerships and smart capital allocation.',
+    image: require('@/assets/images/meet-rathod.jpg'),
     linkedin: 'https://www.linkedin.com/in/meet-rathod-a5a934211/',
     github: null,
     email: 'gamelens.Offical@gmail.com',
@@ -16,8 +16,8 @@ const teamMembers = [
   {
     name: 'Aunj Gaud',
     role: 'AI Researcher',
-    description: 'Leading AI research and innovation to build intelligent solutions for the future of sports. Specializing in computer vision, deep learning, and real-time inference systems that power GamLens.',
-    image: null,
+    description: 'Leading AI research and innovation to build intelligent solutions for the future of sports. Specializing in computer vision, deep learning, and real-time inference systems that power GameLens.',
+    image: require('@/assets/images/aunj-gaud.jpg'),
     linkedin: 'https://www.linkedin.com/in/anuj-gaud-3b110b394/',
     github: 'https://github.com/Anuj-Gaud/',
     email: 'gaudanuj664@gmail.com',
@@ -27,8 +27,8 @@ const teamMembers = [
   {
     name: 'Rishi Sawant',
     role: 'Backend developer',
-    description: 'Architecting robust backend systems and infrastructure that power GamLens at scale. Building high-performance APIs, data pipelines, and distributed systems for real-time sports analytics.',
-    image: null,
+    description: 'Architecting robust backend systems and infrastructure that power GameLens at scale. Building high-performance APIs, data pipelines, and distributed systems for real-time sports analytics.',
+    image: require('@/assets/images/rishi-sawant.jpg'),
     linkedin: 'https://www.linkedin.com/in/rishi-sawant19/',
     github: 'https://github.com/Unknowncoder84/',
     email: 'Rishi.sawant2005@gmail.com',
@@ -38,8 +38,8 @@ const teamMembers = [
   {
     name: 'Dharmendra Vishwakarma',
     role: 'UI/UX & Marketing',
-    description: 'Designing seamless experiences and driving brand growth that connects GamLens with the world. Creating intuitive interfaces and compelling narratives that resonate with sports professionals.',
-    image: null,
+    description: 'Designing seamless experiences and driving brand growth that connects GameLens with the world. Creating intuitive interfaces and compelling narratives that resonate with sports professionals.',
+    image: require('@/assets/images/dharmendra-vishwakarma.jpg'),
     linkedin: 'https://www.linkedin.com/in/dharmendra-vishwakarma-7b6716344/',
     github: 'https://github.com/Dharmendra0202/',
     email: 'dv45564@gmail.com',
@@ -48,14 +48,14 @@ const teamMembers = [
   },
   {
     name: 'Ayush Sharma',
-    role: 'Full Stack Developer',
-    description: 'Building scalable, high-performance web and mobile applications that power the future of GamLens. Passionate about clean architecture, developer experience, and shipping polished products.',
-    image: null,
+    role: 'Product Developer',
+    description: 'Leading product development and engineering excellence to deliver cutting-edge solutions for GameLens. Focused on user-centric design, performance optimization, and scalable product architecture.',
+    image: require('@/assets/images/ayush-sharma.jpg'),
     linkedin: 'https://www.linkedin.com/in/aayush-sharma-4b7b7b23a/',
     github: 'https://github.com/Ayushsharma262004',
     email: 'aayushgamlens@gmail.com',
     badge: 'Co-Founder',
-    skills: ['System Design', 'DevOps'],
+    skills: ['Product Strategy', 'User Experience', 'Performance'],
   },
 ];
 
