@@ -12,8 +12,6 @@ export default function VideoSection({ onOpenVideo }) {
 
   const vids = [
     { title: 'Cricket Ball Tracking', duration: '2:15', image: 'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?q=80&w=800&auto=format&fit=crop' },
-    { title: 'Football VAR System', duration: '1:48', image: 'https://images.unsplash.com/photo-1701363539457-875b9bc9bbc1?q=80&w=800&auto=format&fit=crop' },
-    { title: 'Tennis Line Calling', duration: '2:02', image: 'https://images.unsplash.com/photo-1595435934249-5df7ed86e1c0?q=80&w=800&auto=format&fit=crop' },
   ];
 
   return (
@@ -24,7 +22,7 @@ export default function VideoSection({ onOpenVideo }) {
         <div className="text-center mb-12 gsap-heading">
           <span className="text-xs font-body font-semibold uppercase tracking-[0.2em] text-gl-orange/80">See It In Action</span>
           <h2 data-testid="video-heading" className="font-heading font-bold text-3xl md:text-4xl lg:text-5xl text-white leading-tight tracking-tight mt-4">
-            Watch GamLens<br /><span className="text-gradient-orange">Transform the Game.</span>
+            Watch GameLens<br /><span className="text-gradient-orange">Transform the Game.</span>
           </h2>
         </div>
 

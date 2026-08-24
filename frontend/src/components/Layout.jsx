@@ -21,8 +21,6 @@ const navLinks = [
     children: [
       { label: 'How It Works', path: '/products/how-it-works' },
       { label: 'Video', path: '/products/video' },
-      { label: 'Dashboard', path: '/products/dashboard' },
-      { label: 'Technology', path: '/technology' },
     ],
   },
   { label: 'Pricing', path: '/pricing' },

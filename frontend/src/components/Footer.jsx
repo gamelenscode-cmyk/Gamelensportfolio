@@ -1,14 +1,15 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle, AlertCircle } from 'lucide-react';
 import axios from 'axios';
 import gamlensLogo from '@/assets/images/logo.png';
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
 const footerLinks = {
-  Product: ['Features', 'Pricing', 'Dashboard', 'API Docs', 'Changelog'],
+  Product: ['Features', 'Pricing', 'API Docs', 'Changelog'],
   Sports: ['Cricket AI', 'Football Referee', 'Tennis Vision', 'Multi-Sport'],
   Company: ['About Us', 'Careers', 'Blog', 'Press Kit', 'Contact'],
-  Legal: ['Privacy Policy', 'Terms of Service', 'Cookie Policy', 'GDPR'],
+  Legal: ['Privacy Policy', 'Terms of Service', 'Cookie Policy', 'GDPR', 'Delete Account'],
 };
 
 export default function Footer() {
@@ -55,7 +56,21 @@ export default function Footer() {
           {Object.entries(footerLinks).map(([title, links]) => (
             <div key={title}>
               <h4 className="font-body font-bold text-sm text-white/70 mb-3">{title}</h4>
-              <ul className="space-y-2">{links.map((link) => (<li key={link}><a href="#" className="text-sm font-body text-white/30 hover:text-gl-coral transition-colors duration-200">{link}</a></li>))}</ul>
+              <ul className="space-y-2">{links.map((link) => {
+                let href = '#';
+                if (link === 'Privacy Policy') href = '/privacy-policy';
+                else if (link === 'Delete Account') href = '/privacy-policy';
+                else if (link === 'Blog') href = '/resources/blog';
+                else if (link === 'Contact') href = '/contact';
+                else if (link === 'Features') href = '/features';
+                else if (link === 'Pricing') href = '/pricing';
+                
+                return (
+                  <li key={link}>
+                    <Link to={href} className="text-sm font-body text-white/30 hover:text-gl-coral transition-colors duration-200">{link}</Link>
+                  </li>
+                );
+              })}</ul>
             </div>
           ))}
         </div>

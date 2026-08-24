@@ -17,7 +17,7 @@ const sports = [
     image: 'https://images.unsplash.com/photo-1554068865-24cecd4e34b8?q=80&w=2400&auto=format&fit=crop',
     features: ['Rally Analysis', 'Shot Tracking', 'Court Heatmaps', 'Player Positioning', 'Match Statistics', 'AI Performance Insights'],
     icon: Circle, color: '#22C55E',
-    description: 'Our Pickleball Intelligence Platform is being developed to bring AI-powered match intelligence to one of the world\'s fastest-growing sports. It will deliver advanced player tracking, rally analysis, shot recognition, and real-time performance insights for clubs, academies, tournaments, and recreational players. Designed with the same intelligent technology that powers GamLens, our goal is to make professional-grade analytics accessible to every level of Pickleball.',
+    description: 'Our Pickleball Intelligence Platform is being developed to bring AI-powered match intelligence to one of the world\'s fastest-growing sports. It will deliver advanced player tracking, rally analysis, shot recognition, and real-time performance insights for clubs, academies, tournaments, and recreational players. Designed with the same intelligent technology that powers GameLens, our goal is to make professional-grade analytics accessible to every level of Pickleball.',
     earlyAccess: true,
     earlyAccessNote: 'Be among the first clubs and organizations to experience Pickleball Intelligence.',
     stats: [],
