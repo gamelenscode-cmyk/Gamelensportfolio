@@ -222,10 +222,6 @@ export default function Layout() {
 
           {/* Right side */}
           <div className="flex items-center gap-3">
-            <div className="hidden md:flex items-center gap-1.5 text-xs font-body text-gl-coral font-medium">
-              <span className="w-1.5 h-1.5 rounded-full bg-gl-coral animate-pulse" />
-              Live
-            </div>
             <Link
               to="/contact"
               className="hidden lg:block px-4 py-2 text-sm font-body font-semibold text-white bg-gradient-brand rounded-xl hover:opacity-90 transition-opacity duration-200 shadow-md btn-glow"
