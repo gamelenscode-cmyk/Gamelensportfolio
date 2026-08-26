@@ -1,14 +1,24 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Send, CheckCircle, AlertCircle } from 'lucide-react';
-import axios from 'axios';
+import { createClient } from '@supabase/supabase-js';
 
-const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
+// Initialize Supabase client
+const supabaseUrl = process.env.REACT_APP_SUPABASE_URL;
+const supabaseKey = process.env.REACT_APP_SUPABASE_ANON_KEY;
+const supabase = supabaseUrl && supabaseKey ? createClient(supabaseUrl, supabaseKey) : null;
 
 export default function ContactSection() {
   const [form, setForm] = useState({ name: '', email: '', phone: '', message: '' });
   const [status, setStatus] = useState(null);
   const [errorMsg, setErrorMsg] = useState('');
   const [loading, setLoading] = useState(false);
+  const [supabaseReady, setSupabaseReady] = useState(!!supabase);
+
+  useEffect(() => {
+    if (!supabase) {
+      console.warn('Supabase is not configured. Please set REACT_APP_SUPABASE_URL and REACT_APP_SUPABASE_ANON_KEY in .env');
+    }
+  }, []);
 
   const handlePhoneChange = (e) => {
     const val = e.target.value.replace(/[^0-9]/g, '').slice(0, 10);
@@ -25,23 +35,54 @@ export default function ContactSection() {
       return;
     }
 
+    if (!supabase) {
+      setStatus('error');
+      setErrorMsg('Contact form is not properly configured. Please try again later.');
+      return;
+    }
+
     setLoading(true);
     setStatus(null);
     setErrorMsg('');
 
     try {
-      await axios.post(`${API}/contact`, form);
+      // Check if phone number already exists
+      const { data: existingContact } = await supabase
+        .from('contacts')
+        .select('phone')
+        .eq('phone', form.phone)
+        .single();
+
+      if (existingContact) {
+        setStatus('error');
+        setErrorMsg('This phone number is already registered.');
+        setLoading(false);
+        return;
+      }
+
+      // Insert new contact
+      const { error } = await supabase
+        .from('contacts')
+        .insert([
+          {
+            name: form.name,
+            email: form.email,
+            phone: form.phone,
+            message: form.message,
+            created_at: new Date().toISOString(),
+          },
+        ]);
+
+      if (error) {
+        throw error;
+      }
+
       setStatus('success');
       setForm({ name: '', email: '', phone: '', message: '' });
     } catch (err) {
       setStatus('error');
-      if (err.response && err.response.status === 409) {
-        setErrorMsg('This phone number is already registered.');
-      } else if (err.response && err.response.data && err.response.data.detail) {
-        setErrorMsg(err.response.data.detail);
-      } else {
-        setErrorMsg('Something went wrong. Please try again.');
-      }
+      console.error('Contact form error:', err);
+      setErrorMsg(err.message || 'Something went wrong. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -86,7 +127,7 @@ export default function ContactSection() {
               </div>
               {status === 'success' && <div data-testid="contact-success" className="flex items-center gap-2 text-sm font-body text-green-400 bg-green-500/10 rounded-xl px-4 py-3"><CheckCircle className="w-4 h-4" />Registration successful!</div>}
               {status === 'error' && <div data-testid="contact-error" className="flex items-center gap-2 text-sm font-body text-gl-coral bg-gl-coral/10 rounded-xl px-4 py-3"><AlertCircle className="w-4 h-4" />{errorMsg}</div>}
-              <button type="submit" data-testid="contact-submit" disabled={loading} className="w-full py-3 rounded-xl bg-gradient-brand text-white text-sm font-body font-semibold hover:opacity-90 shadow-lg shadow-gl-coral/10 transition-all duration-200 flex items-center justify-center gap-2 disabled:opacity-60 btn-glow">
+              <button type="submit" data-testid="contact-submit" disabled={loading || !supabaseReady} className="w-full py-3 rounded-xl bg-gradient-brand text-white text-sm font-body font-semibold hover:opacity-90 shadow-lg shadow-gl-coral/10 transition-all duration-200 flex items-center justify-center gap-2 disabled:opacity-60 btn-glow">
                 {loading ? 'Sending...' : 'Register'}<Send className="w-4 h-4 btn-glow-icon" />
               </button>
             </form>

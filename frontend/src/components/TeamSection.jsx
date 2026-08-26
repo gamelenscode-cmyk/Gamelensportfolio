@@ -28,7 +28,7 @@ const teamMembers = [
     name: 'Rishi Sawant',
     role: 'Backend developer',
     description: 'Architecting robust backend systems and infrastructure that power GameLens at scale. Building high-performance APIs, data pipelines, and distributed systems for real-time sports analytics.',
-    image: require('@/assets/images/rishi.jpeg'),
+    image: require('@/assets/images/rishi-updated.png'),
     linkedin: 'https://www.linkedin.com/in/rishi-sawant19/',
     github: 'https://github.com/Unknowncoder84/',
     email: 'Rishi.sawant2005@gmail.com',

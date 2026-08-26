@@ -14,7 +14,7 @@ const sports = [
   },
   {
     id: 'pickleball', title: 'Pickleball Intelligence Platform', subtitle: 'Smart Match Intelligence',
-    image: 'https://images.unsplash.com/photo-1554068865-24cecd4e34b8?q=80&w=2400&auto=format&fit=crop',
+    image: require('@/assets/images/pickleball.jpeg'),
     features: ['Rally Analysis', 'Shot Tracking', 'Court Heatmaps', 'Player Positioning', 'Match Statistics', 'AI Performance Insights'],
     icon: Circle, color: '#22C55E',
     description: 'Our Pickleball Intelligence Platform is being developed to bring AI-powered match intelligence to one of the world\'s fastest-growing sports. It will deliver advanced player tracking, rally analysis, shot recognition, and real-time performance insights for clubs, academies, tournaments, and recreational players. Designed with the same intelligent technology that powers GameLens, our goal is to make professional-grade analytics accessible to every level of Pickleball.',
@@ -36,7 +36,7 @@ const sports = [
   },
   {
     id: 'football', title: 'Football Intelligence Platform', subtitle: 'Total Match Awareness',
-    image: 'https://images.unsplash.com/photo-1701363539457-875b9bc9bbc1?q=80&w=2400&auto=format&fit=crop',
+    image: require('@/assets/images/football.jpeg'),
     features: ['Goal-Line Analysis', 'Offside Detection', 'Referee Tracking', 'Player Heatmaps', 'Foul Detection', 'VAR Integration'],
     icon: Crosshair, color: '#4FC3F7',
     description: 'Our Football Intelligence Platform is being engineered to deliver AI-powered officiating, tactical analysis, player tracking, and real-time match intelligence for clubs, academies, and professional leagues.',
