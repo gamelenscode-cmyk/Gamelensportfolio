@@ -1,5 +1,6 @@
 import CinematicHero from '@/components/CinematicHero';
 import AboutGamlens from '@/components/AboutGamlens';
+import JourneyTimeline from '@/components/JourneyTimeline';
 import Footer from '@/components/Footer';
 
 export default function HomePage() {
@@ -7,6 +8,7 @@ export default function HomePage() {
     <>
       <CinematicHero />
       <AboutGamlens />
+      <JourneyTimeline />
       <Footer />
     </>
   );
