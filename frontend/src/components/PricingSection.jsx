@@ -44,6 +44,20 @@ const plans = [
     color: '#FF9A3C',
     recurring: 'Rs 19,999/month SaaS & maintenance',
   },
+  {
+    name: 'Custom Price',
+    slug: 'custom-price',
+    badge: 'Custom',
+    sport: 'Tournaments & Venues',
+    description: 'Tailored solutions for large tournaments, stadiums, and international venues with unique requirements.',
+    priceLabel: 'Contact for Quote',
+    priceValue: 'Custom Pricing',
+    features: ['Multi-Venue Setup', 'Custom Infrastructure', 'Live Broadcast Integration', 'Tournament Management', 'VIP Analytics Dashboard', 'Dedicated Account Manager'],
+    popular: false,
+    cta: 'Get Custom Quote',
+    color: '#8B5CF6',
+    recurring: 'Custom SaaS package',
+  },
 ];
 
 const comingSoonSports = [

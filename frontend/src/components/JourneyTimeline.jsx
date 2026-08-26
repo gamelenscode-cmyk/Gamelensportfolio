@@ -25,8 +25,8 @@ const timeline = [
   },
   {
     month: 'Today',
-    title: 'CricAI Live',
-    description: 'CricAI is live — AI cameras mounted over the turf, full match recording, and 1-tap auto-edited highlights, on the App Store and Google Play.',
+    title: 'CricAI is Live',
+    description: 'AI cameras mounted over the turf, full match recording, and 1-tap auto-edited highlights, on the App Store and Google Play.',
     icon: CheckCircle,
     color: '#22C55E',
     highlight: true,
