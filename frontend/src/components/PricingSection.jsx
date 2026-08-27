@@ -83,7 +83,7 @@ export default function PricingSection() {
         </div>
 
         {/* Cricket Pricing cards grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch gsap-stagger mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch gsap-stagger mb-16 mt-12">
           {plans.map((plan, i) => (
             <div key={i} data-testid={`pricing-card-${plan.name.toLowerCase().replace(/\s/g, '-')}`}
               className={`relative rounded-2xl p-6 flex flex-col transition-all duration-500 ${plan.popular ? 'dark-glass' : 'dark-glass'}`}
@@ -109,7 +109,7 @@ export default function PricingSection() {
 
               {/* CTA */}
               <button data-testid={`pricing-cta-${plan.name.toLowerCase().replace(/\s/g, '-')}`} onClick={() => navigate(`/plan/${plan.slug}`)}
-                className={`w-full py-3 rounded-xl text-sm font-body font-semibold transition-all duration-200 flex items-center justify-center gap-2 ${
+                className={`w-full py-3 md:py-4 rounded-xl text-sm md:text-base font-body font-semibold transition-all duration-200 flex items-center justify-center gap-2 ${
                   plan.popular ? 'text-white hover:opacity-90 shadow-lg btn-glow' : 'bg-white/5 text-white/80 hover:bg-white/8 border border-white/8 btn-glow-soft'}`}
                 style={plan.popular ? { background: plan.color, boxShadow: `0 4px 20px ${plan.color}20` } : {}}>
                 {plan.cta}<ArrowRight className="w-4 h-4 btn-glow-icon" />

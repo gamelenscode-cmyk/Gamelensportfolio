@@ -216,10 +216,10 @@ export default function PlanDetailPage() {
       </div>
 
       {/* Hero Section */}
-      <section className="py-16 px-6 md:px-12 lg:px-24 bg-gl-dark relative overflow-hidden">
+      <section className="py-20 md:py-24 px-6 md:px-12 lg:px-24 bg-gl-dark relative overflow-hidden">
         <div className="absolute top-0 right-0 w-[600px] h-[600px] rounded-full bg-gl-coral/3 blur-[150px]" />
         
-        <div className="max-w-4xl mx-auto relative z-10">
+        <div className="max-w-4xl mx-auto relative z-10 pt-8">
           {plan.badge && (
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-gl-orange/20 to-gl-blue/20 border border-white/10 mb-6">
               <Sparkles className="w-4 h-4 text-gl-orange" />
@@ -227,7 +227,7 @@ export default function PlanDetailPage() {
             </div>
           )}
           
-          <h1 className="font-heading font-bold text-3xl md:text-4xl lg:text-5xl text-white leading-tight mt-4">
+          <h1 className="font-heading font-bold text-4xl md:text-4xl lg:text-4xl text-white leading-tight mt-4">
             {plan.name}
           </h1>
           
@@ -278,24 +278,24 @@ export default function PlanDetailPage() {
               Choose how you'd like to proceed with the {plan.name} plan.
             </p>
             
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <div className="flex flex-col sm:flex-row gap-4 justify-center w-full">
               <button
                 onClick={() => {
                   // Handle payment - could integrate with payment gateway
                   alert(`Processing payment for ${plan.name}`);
                 }}
-                className="px-8 py-4 bg-gradient-brand text-white rounded-xl text-base font-body font-semibold hover:opacity-90 transition-all shadow-lg inline-flex items-center justify-center gap-2 btn-glow"
+                className="px-6 sm:px-8 py-3 sm:py-4 bg-gradient-brand text-white rounded-xl text-sm sm:text-base font-body font-semibold hover:opacity-90 transition-all shadow-lg inline-flex items-center justify-center gap-2 btn-glow flex-1 sm:flex-none"
               >
                 <span>Pay Now</span>
-                <ArrowRight className="w-5 h-5" />
+                <ArrowRight className="w-4 sm:w-5 h-4 sm:h-5" />
               </button>
               
               <button
                 onClick={() => navigate('/contact')}
-                className="px-8 py-4 bg-white/5 text-white border border-white/10 rounded-xl text-base font-body font-semibold hover:bg-white/8 transition-all inline-flex items-center justify-center gap-2"
+                className="px-6 sm:px-8 py-3 sm:py-4 bg-white/5 text-white border border-white/10 rounded-xl text-sm sm:text-base font-body font-semibold hover:bg-white/8 transition-all inline-flex items-center justify-center gap-2 flex-1 sm:flex-none"
               >
                 <span>Contact Us</span>
-                <ArrowRight className="w-5 h-5" />
+                <ArrowRight className="w-4 sm:w-5 h-4 sm:h-5" />
               </button>
             </div>
           </div>
