@@ -83,7 +83,7 @@ export default function PricingSection() {
         </div>
 
         {/* Cricket Pricing cards grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch gsap-stagger mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch gsap-stagger mb-16">
           {plans.map((plan, i) => (
             <div key={i} data-testid={`pricing-card-${plan.name.toLowerCase().replace(/\s/g, '-')}`}
               className={`relative rounded-2xl p-6 flex flex-col transition-all duration-500 ${plan.popular ? 'dark-glass' : 'dark-glass'}`}

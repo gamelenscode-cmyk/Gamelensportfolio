@@ -22,7 +22,7 @@ import TermsOfServicePage from "@/pages/TermsOfServicePage";
 
 import AdminPanel from "@/components/AdminPanel";
 import BlogDetail from "@/components/BlogDetail";
-import PlanSignup from "@/components/PlanSignup";
+import PlanDetailPage from "@/pages/PlanDetailPage";
 
 function App() {
   useEffect(() => {
@@ -64,7 +64,7 @@ function App() {
             <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
             <Route path="/terms-of-service" element={<TermsOfServicePage />} />
             <Route path="/blog/:slug" element={<BlogDetail />} />
-            <Route path="/plan/:planId" element={<PlanSignup />} />
+            <Route path="/plan/:planId" element={<PlanDetailPage />} />
           </Route>
 
           {/* Admin panel without shared navbar */}
