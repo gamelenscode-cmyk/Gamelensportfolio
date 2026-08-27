@@ -216,7 +216,7 @@ export default function PlanDetailPage() {
       </div>
 
       {/* Hero Section */}
-      <section className="py-20 px-6 md:px-12 lg:px-24 bg-gl-dark relative overflow-hidden">
+      <section className="py-16 px-6 md:px-12 lg:px-24 bg-gl-dark relative overflow-hidden">
         <div className="absolute top-0 right-0 w-[600px] h-[600px] rounded-full bg-gl-coral/3 blur-[150px]" />
         
         <div className="max-w-4xl mx-auto relative z-10">
@@ -227,11 +227,11 @@ export default function PlanDetailPage() {
             </div>
           )}
           
-          <h1 className="font-heading font-bold text-4xl md:text-5xl lg:text-6xl text-white leading-tight mt-4">
+          <h1 className="font-heading font-bold text-3xl md:text-4xl lg:text-5xl text-white leading-tight mt-4">
             {plan.name}
           </h1>
           
-          <p className="text-xl font-body text-white/50 mt-6 max-w-2xl leading-relaxed">
+          <p className="text-lg font-body text-white/50 mt-6 max-w-2xl leading-relaxed">
             {plan.fullDescription}
           </p>
 
@@ -239,7 +239,7 @@ export default function PlanDetailPage() {
           <div className="mt-12 flex flex-col md:flex-row md:items-end gap-8">
             <div>
               <span className="text-sm font-body font-semibold uppercase tracking-wider text-white/40">{plan.priceLabel}</span>
-              <h2 className="font-heading font-bold text-5xl text-white mt-2">{plan.priceValue}</h2>
+              <h2 className="font-heading font-bold text-4xl text-white mt-2">{plan.priceValue}</h2>
               <p className="text-white/40 mt-2 font-body">{plan.recurring}</p>
             </div>
           </div>
