@@ -1,6 +1,13 @@
 import { useParams, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Check, ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowLeft, Check, ArrowRight, Sparkles, AlertCircle } from 'lucide-react';
+import { useState } from 'react';
+import { createClient } from '@supabase/supabase-js';
 import Footer from '@/components/Footer';
+
+// Initialize Supabase client
+const supabaseUrl = process.env.REACT_APP_SUPABASE_URL;
+const supabaseKey = process.env.REACT_APP_SUPABASE_ANON_KEY;
+const supabase = supabaseUrl && supabaseKey ? createClient(supabaseUrl, supabaseKey) : null;
 
 const planDetails = {
   'recording-highlights': {
@@ -185,6 +192,52 @@ export default function PlanDetailPage() {
   const { planId } = useParams();
   const navigate = useNavigate();
   const plan = planDetails[planId];
+  const [processingPayment, setProcessingPayment] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
+
+  const handlePayNow = async () => {
+    if (!supabase) {
+      setErrorMsg('Payment system is not properly configured.');
+      return;
+    }
+
+    setProcessingPayment(true);
+    setErrorMsg('');
+
+    try {
+      // Store subscription/payment record in Supabase
+      const { error } = await supabase
+        .from('subscriptions')
+        .insert([
+          {
+            plan_name: plan.name,
+            plan_slug: planId,
+            plan_price: plan.priceValue,
+            status: 'pending_payment',
+            payment_method: 'pay_now',
+            created_at: new Date().toISOString(),
+          },
+        ]);
+
+      if (error) {
+        throw error;
+      }
+
+      // Show success message and redirect to contact form
+      alert(`Payment initiated for ${plan.name}. Please complete your details in the contact form.`);
+      navigate('/contact');
+    } catch (err) {
+      console.error('Payment error:', err);
+      setErrorMsg('Failed to process payment. Please try again or contact us directly.');
+    } finally {
+      setProcessingPayment(false);
+    }
+  };
+
+  const handleContactUs = () => {
+    // Redirect to contact form with plan info in state
+    navigate('/contact', { state: { selectedPlan: plan.name } });
+  };
 
   if (!plan) {
     return (
@@ -278,20 +331,25 @@ export default function PlanDetailPage() {
               Choose how you'd like to proceed with the {plan.name} plan.
             </p>
             
+            {errorMsg && (
+              <div className="flex items-center gap-2 text-sm font-body text-gl-coral bg-gl-coral/10 rounded-xl px-4 py-3 mb-4">
+                <AlertCircle className="w-4 h-4" />
+                {errorMsg}
+              </div>
+            )}
+            
             <div className="flex flex-col sm:flex-row gap-4 justify-center w-full">
               <button
-                onClick={() => {
-                  // Handle payment - could integrate with payment gateway
-                  alert(`Processing payment for ${plan.name}`);
-                }}
-                className="px-6 sm:px-8 py-3 sm:py-4 bg-gradient-brand text-white rounded-xl text-sm sm:text-base font-body font-semibold hover:opacity-90 transition-all shadow-lg inline-flex items-center justify-center gap-2 btn-glow flex-1 sm:flex-none"
+                onClick={handlePayNow}
+                disabled={processingPayment}
+                className="px-6 sm:px-8 py-3 sm:py-4 bg-gradient-brand text-white rounded-xl text-sm sm:text-base font-body font-semibold hover:opacity-90 transition-all shadow-lg inline-flex items-center justify-center gap-2 btn-glow flex-1 sm:flex-none disabled:opacity-60"
               >
-                <span>Pay Now</span>
+                <span>{processingPayment ? 'Processing...' : 'Pay Now'}</span>
                 <ArrowRight className="w-4 sm:w-5 h-4 sm:h-5" />
               </button>
               
               <button
-                onClick={() => navigate('/contact')}
+                onClick={handleContactUs}
                 className="px-6 sm:px-8 py-3 sm:py-4 bg-white/5 text-white border border-white/10 rounded-xl text-sm sm:text-base font-body font-semibold hover:bg-white/8 transition-all inline-flex items-center justify-center gap-2 flex-1 sm:flex-none"
               >
                 <span>Contact Us</span>
