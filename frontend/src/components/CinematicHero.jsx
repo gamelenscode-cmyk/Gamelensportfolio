@@ -71,9 +71,9 @@ export default function CinematicHero() {
 
       {/* Gradient overlays */}
       <div className="absolute inset-0 z-[1] pointer-events-none" style={{
-        background: 'linear-gradient(180deg, rgba(5,5,5,0.7) 0%, rgba(5,5,5,0.2) 40%, rgba(5,5,5,0.1) 60%, rgba(5,5,5,0.85) 100%)',
+        background: 'linear-gradient(180deg, rgba(5,5,5,0.3) 0%, rgba(5,5,5,0.05) 40%, rgba(5,5,5,0.05) 60%, rgba(5,5,5,0.7) 100%)',
       }} />
-      <div className="absolute inset-0 z-[1] bg-gradient-to-r from-gl-black/50 via-transparent to-gl-black/50 pointer-events-none" />
+      <div className="absolute inset-0 z-[1] bg-gradient-to-r from-gl-black/20 via-transparent to-gl-black/20 pointer-events-none" />
 
       {/* Slide indicators */}
       <div className="absolute bottom-24 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5">
