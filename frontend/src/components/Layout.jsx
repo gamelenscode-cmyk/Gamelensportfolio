@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation, Outlet } from 'react-router-dom';
 import { Menu, X, ChevronDown } from 'lucide-react';
 import gamlensLogo from '@/assets/images/logo.png';
+import ThemeToggle from '@/components/ThemeToggle';
 
 const navLinks = [
   { label: 'Home', path: '/' },
@@ -9,10 +10,10 @@ const navLinks = [
     label: 'Features',
     path: '/features',
     children: [
-      { label: 'Cricket', path: '/features/cricket' },
       { label: 'Pickleball', path: '/features/pickleball' },
+      { label: 'Padel', path: '/features/padel' },
       { label: 'Tennis', path: '/features/tennis' },
-      { label: 'Football', path: '/features/football' },
+      { label: 'Badminton', path: '/features/badminton' },
     ],
   },
   {
@@ -221,7 +222,8 @@ export default function Layout() {
           </div>
 
           {/* Right side */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
+            <ThemeToggle className="hidden sm:flex" />
             <Link
               to="/contact"
               className="hidden lg:block px-4 py-2 text-sm font-body font-semibold text-white bg-gradient-brand rounded-xl hover:opacity-90 transition-opacity duration-200 shadow-md btn-glow"
@@ -258,13 +260,16 @@ export default function Layout() {
         {/* Drawer header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-white/8">
           <img src={gamlensLogo} alt="GamLens" className="h-7 w-auto object-contain" />
-          <button
-            onClick={closeMenu}
-            className="w-9 h-9 flex items-center justify-center rounded-xl hover:bg-white/5 transition-colors text-white/70"
-            aria-label="Close menu"
-          >
-            <X className="w-5 h-5" />
-          </button>
+          <div className="flex items-center gap-1">
+            <ThemeToggle />
+            <button
+              onClick={closeMenu}
+              className="w-9 h-9 flex items-center justify-center rounded-xl hover:bg-white/5 transition-colors text-white/70"
+              aria-label="Close menu"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
         </div>
 
         {/* Drawer nav links */}

@@ -6,17 +6,45 @@ from motor.motor_asyncio import AsyncIOMotorClient
 import os
 import logging
 import re
+import sqlite3
 from pathlib import Path
 from pydantic import BaseModel, Field, ConfigDict
-from typing import List
+from typing import List, Optional
 import uuid
 from datetime import datetime, timezone
-from openpyxl import Workbook, load_workbook
+from openpyxl import Workbook
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
-EXCEL_FILE = ROOT_DIR / 'contacts.xlsx'
+# --- Contact / "Book a Demo" database -------------------------------------
+# A single local SQLite file. Every submission from the Contact page and
+# every "Book Demo" button (they're the same form) is written here, so the
+# data survives even if MongoDB or Supabase aren't configured.
+DB_FILE = ROOT_DIR / 'gamelens.db'
+
+def _get_db():
+    conn = sqlite3.connect(DB_FILE)
+    conn.row_factory = sqlite3.Row
+    return conn
+
+def _init_db():
+    conn = _get_db()
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS contacts (
+            id TEXT PRIMARY KEY,
+            name TEXT NOT NULL,
+            email TEXT NOT NULL,
+            phone TEXT NOT NULL,
+            sport TEXT,
+            message TEXT NOT NULL,
+            created_at TEXT NOT NULL
+        )
+    """)
+    conn.commit()
+    conn.close()
+
+_init_db()
 
 mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
@@ -25,35 +53,6 @@ db = client[os.environ['DB_NAME']]
 app = FastAPI()
 api_router = APIRouter(prefix="/api")
 
-
-# --- Excel helpers ---
-
-def _get_or_create_workbook():
-    if EXCEL_FILE.exists():
-        return load_workbook(EXCEL_FILE)
-    wb = Workbook()
-    ws = wb.active
-    ws.title = "Contacts"
-    ws.append(["Sr.No", "Name", "Contact", "Gmail", "Message"])
-    wb.save(EXCEL_FILE)
-    return wb
-
-def _phone_exists_in_excel(phone: str) -> bool:
-    if not EXCEL_FILE.exists():
-        return False
-    wb = load_workbook(EXCEL_FILE)
-    ws = wb.active
-    for row in ws.iter_rows(min_row=2, min_col=3, max_col=3, values_only=True):
-        if row[0] and str(row[0]).strip() == phone.strip():
-            return True
-    return False
-
-def _save_contact_to_excel(name: str, contact: str, gmail: str, message: str):
-    wb = _get_or_create_workbook()
-    ws = wb.active
-    sr_no = ws.max_row
-    ws.append([sr_no, name, contact, gmail, message])
-    wb.save(EXCEL_FILE)
 
 def _validate_phone(phone: str) -> bool:
     cleaned = re.sub(r'[\s\-\(\)\+]', '', phone)
@@ -67,6 +66,11 @@ class ContactCreate(BaseModel):
     email: str
     phone: str
     message: str
+    sport: Optional[str] = None
+
+class Contact(ContactCreate):
+    id: str
+    created_at: str
 
 class EmailSubscription(BaseModel):
     model_config = ConfigDict(extra="ignore")
@@ -93,22 +97,55 @@ class StatusCheckCreate(BaseModel):
 async def root():
     return {"message": "GamLens API"}
 
-@api_router.post("/contact")
+@api_router.post("/contact", response_model=Contact)
 async def create_contact(input: ContactCreate):
     if not input.phone.strip():
         raise HTTPException(status_code=400, detail="Phone number is required")
     if not _validate_phone(input.phone):
         raise HTTPException(status_code=400, detail="Please enter a valid 10 digit phone number")
-    if _phone_exists_in_excel(input.phone):
+
+    conn = _get_db()
+    existing = conn.execute("SELECT id FROM contacts WHERE phone = ?", (input.phone,)).fetchone()
+    if existing:
+        conn.close()
         raise HTTPException(status_code=409, detail="This phone number is already registered")
-    _save_contact_to_excel(name=input.name, contact=input.phone, gmail=input.email, message=input.message)
-    return {"status": "success", "message": "Registration successful"}
+
+    contact = Contact(
+        id=str(uuid.uuid4()),
+        created_at=datetime.now(timezone.utc).isoformat(),
+        **input.model_dump(),
+    )
+    conn.execute(
+        "INSERT INTO contacts (id, name, email, phone, sport, message, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+        (contact.id, contact.name, contact.email, contact.phone, contact.sport, contact.message, contact.created_at),
+    )
+    conn.commit()
+    conn.close()
+    return contact
+
+@api_router.get("/contacts", response_model=List[Contact])
+async def get_contacts():
+    conn = _get_db()
+    rows = conn.execute("SELECT * FROM contacts ORDER BY created_at DESC").fetchall()
+    conn.close()
+    return [dict(row) for row in rows]
 
 @api_router.get("/download-contacts")
 async def download_contacts():
-    if not EXCEL_FILE.exists():
-        raise HTTPException(status_code=404, detail="No contacts file found")
-    return FileResponse(path=str(EXCEL_FILE), filename="contacts.xlsx", media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+    conn = _get_db()
+    rows = conn.execute("SELECT * FROM contacts ORDER BY created_at DESC").fetchall()
+    conn.close()
+
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "Contacts"
+    ws.append(["Sr.No", "Name", "Email", "Phone", "Sport", "Message", "Submitted At"])
+    for i, row in enumerate(rows, start=1):
+        ws.append([i, row["name"], row["email"], row["phone"], row["sport"] or "", row["message"], row["created_at"]])
+
+    export_path = ROOT_DIR / 'contacts_export.xlsx'
+    wb.save(export_path)
+    return FileResponse(path=str(export_path), filename="contacts.xlsx", media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
 
 @api_router.post("/subscribe", response_model=EmailSubscription)
 async def subscribe_email(input: EmailCreate):

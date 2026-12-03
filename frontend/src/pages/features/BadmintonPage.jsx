@@ -1,10 +1,10 @@
 import SportsShowcase from '@/components/SportsShowcase';
 import Footer from '@/components/Footer';
 
-export default function FootballPage() {
+export default function BadmintonPage() {
   return (
     <div className="pt-20">
-      <SportsShowcase defaultSport="football" />
+      <SportsShowcase defaultSport="badminton" />
       <Footer />
     </div>
   );

@@ -5,36 +5,36 @@ const timeline = [
   {
     month: 'August 2025',
     title: 'GameLens Founded',
-    description: 'Born from one question: why does a stadium match get a broadcast, and a Saturday turf match gets nothing?',
+    description: 'Born from one question: why do big tournaments get world-class camera intelligence while everyday club and academy matches get nothing?',
     icon: Target,
     color: '#FF4F7B',
   },
   {
     month: 'October 2025',
-    title: 'Built CricAI\'s AI Model',
-    description: 'Built CricAI\'s AI model from scratch in India, training it on 1,000+ hours of real box cricket footage and 10 lakh+ frames.',
+    title: 'Building the Vision Engine',
+    description: 'Started building our computer vision models in India, training them to follow fast balls and shuttles and understand court geometry across racket sports.',
     icon: Zap,
     color: '#FF9A3C',
   },
   {
     month: 'March 2026',
-    title: 'First Pilot Launch',
-    description: 'First pilot turf went live in Mumbai, running free installs to learn what turf owners and players actually needed.',
+    title: 'First Court Pilots',
+    description: 'Ran our first pilot installs with clubs and academies to learn what players, coaches and venue owners actually need from match intelligence.',
     icon: Rocket,
     color: '#4FC3F7',
   },
   {
     month: 'Today',
-    title: 'CricAI is Live',
-    description: 'AI cameras mounted over the turf, full match recording, and 1-tap auto-edited highlights, on the App Store and Google Play.',
+    title: 'Four Sports in Development',
+    description: 'Pickleball, padel, tennis and badminton platforms are being built on one shared camera and AI stack, with early access open to venues.',
     icon: CheckCircle,
     color: '#22C55E',
     highlight: true,
   },
   {
     month: 'Next',
-    title: 'Live Ball-by-Ball AI Scoring',
-    description: 'Live ball-by-ball AI scoring rolling out, free for every turf already on board — then pickleball, football, and more.',
+    title: 'Live AI Scoring Across Every Court',
+    description: 'Rolling out live scoring, line calling, highlights and analytics for pickleball, padel, tennis and badminton venues.',
     icon: Rocket,
     color: '#6366F1',
     future: true,
@@ -59,7 +59,7 @@ export default function JourneyTimeline() {
             From a Question to<br /><span className="text-gradient-orange">Reality.</span>
           </h2>
           <p className="mt-4 text-base font-body text-white/45 max-w-2xl mx-auto leading-relaxed">
-            GameLens is on a mission to bring professional-grade AI officiating to every turf, academy, and stadium across the world.
+            Here's how GameLens got from a single question to AI-powered intelligence for pickleball, padel, tennis, and badminton.
           </p>
         </div>
 
@@ -193,16 +193,13 @@ export default function JourneyTimeline() {
         <div className="mt-16 text-center gsap-scale">
           <h3 className="font-heading font-bold text-2xl text-white mb-4">Be Part of the Journey</h3>
           <p className="text-base font-body text-white/45 max-w-xl mx-auto mb-8 leading-relaxed">
-            Join thousands of turfs, academies, and players already using GameLens. Your match deserves to be broadcast.
+            Join the clubs, academies and players getting early access to GameLens. Your match deserves world-class intelligence.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button onClick={() => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })}
-              className="px-8 py-3 bg-gradient-brand text-white rounded-xl text-sm font-body font-semibold hover:opacity-90 transition-all inline-flex items-center justify-center gap-2 shadow-lg btn-glow">
-              Get Started Today
-            </button>
-            <a href="https://apps.apple.com" target="_blank" rel="noopener noreferrer"
+            <a href="/contact" className="px-8 py-3 bg-gradient-brand text-white rounded-xl text-sm font-body font-semibold hover:opacity-90 transition-all inline-flex items-center justify-center gap-2 shadow-lg btn-glow">Get Started Today</a>
+            <a href="/features"
               className="px-8 py-3 bg-white/5 text-white border border-white/10 rounded-xl text-sm font-body font-semibold hover:bg-white/8 transition-all inline-flex items-center justify-center gap-2">
-              Download App
+              Explore Sports
             </a>
           </div>
         </div>

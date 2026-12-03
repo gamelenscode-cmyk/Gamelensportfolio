@@ -3,7 +3,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '..
 const faqs = [
   {
     q: 'What is GamLens?',
-    a: 'GamLens is an AI-powered sports intelligence platform that transforms match footage into detailed decision-making insights. Built to make professional-level sports analysis accessible, it helps players, coaches, academies, and turf owners make smarter decisions through intelligent video analysis.',
+    a: 'GamLens is an AI-powered sports intelligence platform that transforms match footage into detailed decision-making insights. Built to make professional-level sports analysis accessible, it helps players, coaches, academies, and club owners make smarter decisions through intelligent video analysis.',
   },
   {
     q: 'How accurate is GamLens?',
@@ -11,7 +11,7 @@ const faqs = [
   },
   {
     q: 'Which sports are supported?',
-    a: 'GamLens is currently optimized for cricket. Support for pickleball, football, badminton, and other sports is planned, with each sport receiving AI models specifically trained for its unique gameplay.',
+    a: 'GamLens is currently focused on pickleball, padel, tennis, and badminton, with each sport receiving AI models specifically trained for its unique gameplay. More sports are on our roadmap.',
   },
   {
     q: 'Does it work offline?',
@@ -19,11 +19,11 @@ const faqs = [
   },
   {
     q: 'How many cameras are required?',
-    a: 'A three-camera setup is recommended for most cricket turfs, while larger venues can use up to four cameras for enhanced coverage and accuracy. The setup can be upgraded anytime based on your requirements.',
+    a: 'A three-camera setup is recommended for most courts, while larger venues can use up to four cameras for enhanced coverage and accuracy. The setup can be upgraded anytime based on your requirements.',
   },
   {
-    q: 'Can GamLens work in local turfs?',
-    a: 'Yes. GamLens is designed for local turfs, academies, coaching centers, and box cricket venues. It requires only a suitable camera setup, stable internet, and proper lighting to get started.',
+    q: 'Can GamLens work at local clubs and courts?',
+    a: 'Yes. GamLens is designed for local clubs, academies, coaching centers, and community courts. It requires only a suitable camera setup, stable internet, and proper lighting to get started.',
   },
   {
     q: 'Is cloud integration included?',

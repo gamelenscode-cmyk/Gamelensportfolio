@@ -19,7 +19,7 @@ module.exports = {
                 colors: {
                         background: 'hsl(var(--background))',
                         foreground: 'hsl(var(--foreground))',
-                        /* GamLens brand palette */
+                        /* GamLens brand palette - fixed across light & dark, per design request */
                         'gl-coral': '#FF4F7B',
                         'gl-coral-light': '#FF6B91',
                         'gl-coral-dark': '#E8446D',
@@ -29,28 +29,34 @@ module.exports = {
                         'gl-orange': '#FF9A3C',
                         'gl-orange-light': '#FFB366',
                         'gl-orange-dark': '#F08030',
-                        /* Neutral surfaces */
-                        'gl-black': '#050505',
-                        'gl-dark': '#0A0A0A',
-                        'gl-surface': '#111111',
-                        'gl-surface-light': '#1A1A1A',
-                        'gl-surface-lighter': '#222222',
+                        /* Neutral surfaces - these flip between light and dark via CSS variables
+                           (see :root / .dark in index.css). Dark mode values match the original
+                           fixed hex colors exactly, so dark mode looks unchanged. */
+                        'gl-black': 'rgb(var(--gl-bg-0) / <alpha-value>)',
+                        'gl-dark': 'rgb(var(--gl-bg-1) / <alpha-value>)',
+                        'gl-surface': 'rgb(var(--gl-bg-2) / <alpha-value>)',
+                        'gl-surface-light': 'rgb(var(--gl-bg-3) / <alpha-value>)',
+                        'gl-surface-lighter': 'rgb(var(--gl-bg-4) / <alpha-value>)',
                         'gl-gray': '#888888',
                         'gl-gray-light': '#AAAAAA',
-                        'gl-white': '#F5F5F5',
+                        'gl-white': 'rgb(var(--gl-fg) / <alpha-value>)',
+                        /* `white` itself is overridden so every existing text-white / bg-white/5 /
+                           border-white/8 utility across the app (there are hundreds) automatically
+                           flips between near-black (light mode) and white (dark mode, unchanged). */
+                        white: 'rgb(var(--gl-fg) / <alpha-value>)',
                         /* Legacy empire tokens (keep for classes that reference them) */
                         'empire-red': '#FF4F7B',
                         'empire-red-light': '#FF6B91',
                         'empire-red-dark': '#E8446D',
                         'empire-crimson': '#E8446D',
-                        'empire-black': '#050505',
-                        'empire-dark': '#0A0A0A',
+                        'empire-black': 'rgb(var(--gl-bg-0) / <alpha-value>)',
+                        'empire-dark': 'rgb(var(--gl-bg-1) / <alpha-value>)',
                         'empire-gray': '#888888',
-                        'empire-surface': '#111111',
-                        'empire-surface-light': '#1A1A1A',
+                        'empire-surface': 'rgb(var(--gl-bg-2) / <alpha-value>)',
+                        'empire-surface-light': 'rgb(var(--gl-bg-3) / <alpha-value>)',
                         'empire-blue': '#4FC3F7',
                         'empire-green': '#22C55E',
-                        'empire-bg': '#050505',
+                        'empire-bg': 'rgb(var(--gl-bg-0) / <alpha-value>)',
                         card: {
                                 DEFAULT: 'hsl(var(--card))',
                                 foreground: 'hsl(var(--card-foreground))'

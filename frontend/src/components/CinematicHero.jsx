@@ -1,15 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import pickleballImg from '@/assets/images/pickleball.jpeg';
 
 const SLIDE_DURATION = 5000;
 const FADE_MS = 1200;
 
+// Padel has no `url` (no verified photo on hand) and instead renders as a
+// brand-colored gradient slide - see the `!img.url` branch in the render below.
 const sportsImages = [
-  { url: 'https://images.pexels.com/photos/36741130/pexels-photo-36741130.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940', label: 'Cricket' },
-  { url: 'https://images.unsplash.com/photo-1539053328711-215a8436a9f7?q=80&w=2400&auto=format&fit=crop', label: 'Football' },
+  { url: pickleballImg, label: 'Pickleball' },
+  { url: null, label: 'Padel', color: '#8B5CF6' },
   { url: 'https://images.unsplash.com/photo-1710782914858-9324a4c09c4a?q=80&w=2400&auto=format&fit=crop', label: 'Tennis' },
-  { url: 'https://images.unsplash.com/photo-1512719994953-eabf50895df7?q=80&w=2400&auto=format&fit=crop', label: 'Cricket' },
-  { url: 'https://images.unsplash.com/photo-1759210720456-c9814f721479?q=80&w=2400&auto=format&fit=crop', label: 'Football' },
+  { url: 'https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?q=80&w=2400&auto=format&fit=crop', label: 'Badminton' },
 ];
 
 export default function CinematicHero() {
@@ -20,10 +22,12 @@ export default function CinematicHero() {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
+    const withPhoto = sportsImages.filter((img) => img.url);
+    if (withPhoto.length === 0) { setReady(true); return; }
     let loaded = 0;
-    sportsImages.forEach((img) => {
+    withPhoto.forEach((img) => {
       const i = new Image();
-      i.onload = i.onerror = () => { loaded++; if (loaded >= 3) setReady(true); };
+      i.onload = i.onerror = () => { loaded++; if (loaded >= withPhoto.length) setReady(true); };
       i.src = img.url;
     });
   }, []);
@@ -48,16 +52,28 @@ export default function CinematicHero() {
           opacity: idx === currentIdx ? (transitioning ? 0 : 1) : idx === nextIdx && transitioning ? 1 : 0,
           transition: `opacity ${FADE_MS}ms ease-in-out`,
         }}>
-          <img src={img.url} alt={img.label} className="absolute inset-0 w-full h-full object-cover"
-            style={{ animation: idx === currentIdx && !transitioning ? `kenburns ${SLIDE_DURATION + FADE_MS}ms ease-in-out forwards` : 'none' }} />
+          {img.url ? (
+            <img src={img.url} alt={img.label} className="absolute inset-0 w-full h-full object-cover"
+              style={{ animation: idx === currentIdx && !transitioning ? `kenburns ${SLIDE_DURATION + FADE_MS}ms ease-in-out forwards` : 'none' }} />
+          ) : (
+            <div className="absolute inset-0" style={{
+              background: `radial-gradient(circle at 70% 30%, ${img.color}45 0%, #050505 70%)`,
+              animation: idx === currentIdx && !transitioning ? `kenburns ${SLIDE_DURATION + FADE_MS}ms ease-in-out forwards` : 'none',
+            }}>
+              <div className="absolute inset-0 opacity-[0.08]" style={{
+                backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.8) 1.5px, transparent 1.5px)',
+                backgroundSize: '34px 34px',
+              }} />
+            </div>
+          )}
         </div>
       ))}
 
       {/* Gradient overlays */}
       <div className="absolute inset-0 z-[1] pointer-events-none" style={{
-        background: 'linear-gradient(180deg, rgba(5,5,5,0.7) 0%, rgba(5,5,5,0.2) 40%, rgba(5,5,5,0.1) 60%, rgba(5,5,5,0.85) 100%)',
+        background: 'linear-gradient(180deg, rgba(5,5,5,0.3) 0%, rgba(5,5,5,0.05) 40%, rgba(5,5,5,0.05) 60%, rgba(5,5,5,0.7) 100%)',
       }} />
-      <div className="absolute inset-0 z-[1] bg-gradient-to-r from-gl-black/50 via-transparent to-gl-black/50 pointer-events-none" />
+      <div className="absolute inset-0 z-[1] bg-gradient-to-r from-gl-black/20 via-transparent to-gl-black/20 pointer-events-none" />
 
       {/* Slide indicators */}
       <div className="absolute bottom-24 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5">
@@ -76,7 +92,7 @@ export default function CinematicHero() {
       <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-6 py-12 text-center pt-24">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/8 mb-8">
           <span className="w-2 h-2 rounded-full bg-gl-coral animate-pulse" />
-          <span className="text-xs font-body font-medium text-white/60 uppercase tracking-wider">AI-Powered Sports Officiating</span>
+          <span className="text-xs font-body font-medium text-white/60 uppercase tracking-wider">AI-Powered Sports Intelligence</span>
         </div>
 
         <h1 data-testid="cinematic-heading" className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white mb-6 tracking-tight font-heading font-bold leading-[1.1]">
@@ -85,7 +101,7 @@ export default function CinematicHero() {
         </h1>
 
         <p className="text-base md:text-lg text-white/50 font-body max-w-lg leading-relaxed mb-10">
-          Real-time AI umpiring for cricket, football, and tennis. 95% decision accuracy with sub-50ms response time.
+          Real-time AI match intelligence for pickleball, padel, tennis, and badminton. High decision accuracy with low-latency response.
         </p>
 
         <div className="max-w-md w-full space-y-4">

@@ -1,15 +1,16 @@
 import { useEffect } from "react";
 import "@/App.css";
 import Lenis from "lenis";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { ThemeProvider } from "@/context/ThemeContext";
 
 import Layout from "@/components/Layout";
 import HomePage from "@/pages/HomePage";
 import FeaturesPage from "@/pages/FeaturesPage";
-import CricketPage from "@/pages/features/CricketPage";
 import PickleballPage from "@/pages/features/PickleballPage";
+import PadelPage from "@/pages/features/PadelPage";
 import TennisPage from "@/pages/features/TennisPage";
-import FootballPage from "@/pages/features/FootballPage";
+import BadmintonPage from "@/pages/features/BadmintonPage";
 import HowItWorksPage from "@/pages/HowItWorksPage";
 import PricingPage from "@/pages/PricingPage";
 import BlogPage from "@/pages/BlogPage";
@@ -22,7 +23,7 @@ import TermsOfServicePage from "@/pages/TermsOfServicePage";
 
 import AdminPanel from "@/components/AdminPanel";
 import BlogDetail from "@/components/BlogDetail";
-import PlanDetailPage from "@/pages/PlanDetailPage";
+
 
 function App() {
   useEffect(() => {
@@ -43,6 +44,7 @@ function App() {
   }, []);
 
   return (
+    <ThemeProvider>
     <div className="App">
       <BrowserRouter>
         <Routes>
@@ -50,10 +52,10 @@ function App() {
           <Route element={<Layout />}>
             <Route path="/" element={<HomePage />} />
             <Route path="/features" element={<FeaturesPage />} />
-            <Route path="/features/cricket" element={<CricketPage />} />
             <Route path="/features/pickleball" element={<PickleballPage />} />
+            <Route path="/features/padel" element={<PadelPage />} />
             <Route path="/features/tennis" element={<TennisPage />} />
-            <Route path="/features/football" element={<FootballPage />} />
+            <Route path="/features/badminton" element={<BadmintonPage />} />
             <Route path="/products/how-it-works" element={<HowItWorksPage />} />
             <Route path="/pricing" element={<PricingPage />} />
             <Route path="/resources/blog" element={<BlogPage />} />
@@ -64,7 +66,7 @@ function App() {
             <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
             <Route path="/terms-of-service" element={<TermsOfServicePage />} />
             <Route path="/blog/:slug" element={<BlogDetail />} />
-            <Route path="/plan/:planId" element={<PlanDetailPage />} />
+            <Route path="/plan/:planId" element={<Navigate to="/pricing" replace />} />
           </Route>
 
           {/* Admin panel without shared navbar */}
@@ -72,6 +74,7 @@ function App() {
         </Routes>
       </BrowserRouter>
     </div>
+    </ThemeProvider>
   );
 }
 

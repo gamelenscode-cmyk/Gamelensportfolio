@@ -23,6 +23,17 @@
         -->
         <title>GameLens | AI-Powered Sports Officiating</title>
         <script>window.addEventListener("error",function(e){if(e.error instanceof DOMException&&e.error.name==="DataCloneError"&&e.message&&e.message.includes("PerformanceServerTiming")){e.stopImmediatePropagation();e.preventDefault()}},true);</script>
+        <!-- Applies the saved light/dark theme before React loads, so there's no flash of the wrong theme. -->
+        <script>
+            (function () {
+                try {
+                    var saved = localStorage.getItem("gamelens-theme");
+                    var theme = saved === "light" || saved === "dark" ? saved : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+                    document.documentElement.classList.toggle("dark", theme === "dark");
+                    document.documentElement.style.colorScheme = theme;
+                } catch (e) {}
+            })();
+        </script>
         <script src="https://assets.emergent.sh/scripts/emergent-main.js"></script>
     </head>
     <body>

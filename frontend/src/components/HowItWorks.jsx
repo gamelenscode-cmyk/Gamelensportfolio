@@ -4,7 +4,7 @@ const stages = [
   {
     icon: Camera,
     title: 'Camera System',
-    description: 'Captures synchronized high-frame-rate video from all cameras installed around the turf.',
+    description: 'Captures synchronized high-frame-rate video from all cameras installed around the court.',
     color: '#FF9A3C',
   },
   {
@@ -22,7 +22,7 @@ const stages = [
   {
     icon: CheckCircle,
     title: 'AI Decision Engine',
-    description: 'Generates automated umpiring decisions using proprietary AI models.',
+    description: 'Generates automated match decisions and scoring using proprietary AI models.',
     color: '#FF4F7B',
   },
   {

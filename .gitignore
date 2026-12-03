@@ -104,3 +104,8 @@ credentials.json
 
 # Excel data files
 contacts.xlsx
+backend/contacts_export.xlsx
+
+# Local contact-form database (contains visitor-submitted data)
+backend/*.db
+backend/*.db-journal

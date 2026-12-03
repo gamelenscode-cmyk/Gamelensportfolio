@@ -7,7 +7,7 @@ const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
 const footerLinks = {
   Product: ['Features', 'Pricing'],
-  Sports: ['Cricket AI', 'Football Referee', 'Tennis Vision'],
+  Sports: ['Pickleball', 'Padel', 'Tennis', 'Badminton'],
   Company: ['About Us', 'Careers', 'Blog', 'Contact'],
   Legal: ['Privacy Policy', 'Terms of Service', 'Cookie Policy', 'Delete Account'],
 };
@@ -67,7 +67,8 @@ export default function Footer() {
                 else if (link === 'Pricing') href = '/pricing';
                 else if (link === 'About Us') href = '/about';
                 else if (link === 'Careers') href = '/contact';
-                
+                else if (['Pickleball', 'Padel', 'Tennis', 'Badminton'].includes(link)) href = `/features/${link.toLowerCase()}`;
+
                 return (
                   <li key={link}>
                     <Link to={href} className="text-sm font-body text-white/30 hover:text-gl-coral transition-colors duration-200">{link}</Link>
